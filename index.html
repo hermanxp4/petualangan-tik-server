@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#7049ed" />
+  <meta name="description" content="Petualangan belajar TIK untuk siswa kelas III SDN 1 Sungai Danau." />
+  <title>PETUALANGAN TIK — Misi Jelajah Digital</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css?v=tik-20261115-android-lobby-2" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#awal" aria-label="PETUALANGAN TIK — halaman awal">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span>
+        <span class="brand-copy"><strong>PETUALANGAN <span>TIK</span></strong><small>MISI JELAJAH DIGITAL</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="school-pill"><span class="tiny-spark">✦</span> SDN 1 SUNGAI DANAU</span>
+        <button class="teacher-button" id="teacherOpen" type="button"><span aria-hidden="true">⚙</span> Menu guru</button>
+        <a class="teacher-button teacher-dashboard-link" href="/guru"><span aria-hidden="true">▤</span> Penilaian online</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-layout" id="welcomePanel" aria-labelledby="heroTitle">
+        <div class="hero-column">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> PETUALANGAN BELAJAR • KELAS III FASE B</div>
+          <h1 id="heroTitle">Jelajahi dunia<br /><span>teknologi!</span></h1>
+          <p class="hero-lead">Lompat, kumpulkan koin, dan pecahkan teka-teki TIK. Setiap kotak misteri menyimpan ilmu baru!</p>
+          <div class="hero-scene" aria-label="Ilustrasi petualangan pixel di negeri teknologi">
+            <div class="scene-sun"></div><div class="scene-cloud cloud-one"></div><div class="scene-cloud cloud-two"></div>
+            <div class="scene-hill hill-back"></div><div class="scene-hill hill-front"></div>
+            <div class="scene-platform platform-one"><span></span><span></span><span></span></div>
+            <div class="scene-platform platform-two"><span></span><span></span></div>
+            <div class="scene-coin coin-one"></div><div class="scene-coin coin-two"></div>
+            <div class="scene-question">?</div>
+            <div class="scene-character"><div class="char-cap"></div><div class="char-face"></div><div class="char-shirt"></div><div class="char-feet"></div></div>
+            <div class="scene-ground"></div>
+            <div class="scene-label"><span class="label-star">✦</span> MISI #01 <b>•</b> SIAP BERANGKAT</div>
+          </div>
+          <div class="hero-facts">
+            <div><span class="fact-icon book-icon">▤</span><span><b>Mata pelajaran</b><small>Teknologi Informasi &amp; Komunikasi</small></span></div>
+            <div><span class="fact-icon teacher-icon">✦</span><span><b>Guru petualang</b><small>Herman, S.Pd.</small></span></div>
+          </div>
+          <div class="material-tags" id="materialTags" aria-label="Materi pembelajaran"></div>
+        </div>
+
+        <aside class="launch-card" aria-label="Mulai permainan">
+          <div class="launch-card-top"><div><span class="card-kicker">PINTU PETUALANGAN</span><h2>Siap, pemain?</h2></div><span class="tiny-flag" aria-hidden="true">GO!</span></div>
+          <p class="form-intro">Isi namamu dan pilih karakter untuk memulai petualangan!</p>
+          <form id="startForm">
+            <label class="field-label" for="playerName">NAMA PEMAIN</label>
+            <div class="input-wrap"><span aria-hidden="true">☺</span><input id="playerName" name="playerName" type="text" maxlength="24" placeholder="Tulis namamu di sini" autocomplete="given-name" required /></div>
+            <label class="field-label online-class-label" for="classCode">KODE KELAS <span>OPSIONAL · KOSONGKAN UNTUK BERMAIN MANDIRI</span></label>
+            <div class="input-wrap online-class-input"><span aria-hidden="true">▦</span><input id="classCode" name="classCode" type="text" maxlength="6" pattern="[A-Za-z0-9]{6}" placeholder="Contoh: AB23CD" autocomplete="off" autocapitalize="characters" /></div>
+            <p id="onlineStatus" class="online-status" role="status" hidden></p>
+            <fieldset class="character-field">
+              <legend class="field-label">PILIH KARAKTER GAME</legend>
+              <div class="character-picker-layout">
+                <aside class="character-preview-card" aria-live="polite" aria-label="Pratinjau karakter terpilih">
+                  <span class="character-preview-label">AVATAR PILIHAN</span>
+                  <div class="character-preview-stage"><span class="character-preview-spark" aria-hidden="true">✦</span><canvas id="characterPreviewCanvas" width="160" height="144" role="img" aria-label="Pratinjau karakter Blocky"></canvas></div>
+                  <b id="selectedCharacterName">Blocky</b>
+                  <small id="selectedCharacterHint">Avatar kotak</small>
+                </aside>
+                <div class="character-options" id="characterChoices" role="group" aria-label="Pilih karakter"></div>
+              </div>
+              <input type="hidden" id="playerCharacter" name="playerCharacter" value="roblox" />
+            </fieldset>
+            <button class="start-button" type="submit"><span>MULAI PETUALANGAN</span><b aria-hidden="true">➜</b></button>
+          </form>
+          <div class="launch-foot"><span class="pulse-dot"></span><span><b id="launchLevelCount">3 LEVEL</b> · <span id="launchQuestionCount">30 SOAL · 10/LEVEL (1–3)</span> · HP &amp; TV SENTUH</span></div>
+          <div class="keys-hint"><span class="keycap">←</span><span class="keycap">→</span> jalan <span class="keycap shift-key">SHIFT</span> lari <span class="keycap space-key">SPASI</span> lompat</div>
+          <div class="last-run" id="lastRunCard" hidden></div>
+        </aside>
+      </section>
+
+      <section class="game-view" id="gamePanel" hidden aria-label="Permainan petualangan">
+        <div class="game-topline">
+          <div class="game-chapter"><span class="chapter-marker">✦</span><div><span id="playerGreeting">PETUALANG</span><strong id="levelName">LEVEL 01 · LEMBAH PIXEL</strong><small class="track-label" id="trackLabel">MUSIK · LEMBAH CERIA</small></div></div>
+          <div class="game-tools"><button class="icon-button sound-button" id="soundToggle" type="button" aria-label="Matikan suara"><span id="soundIcon">♫</span><span id="soundLabel">SUARA ON</span></button><label class="volume-control" title="Atur volume musik dan efek suara"><span class="volume-icon" aria-hidden="true">🔊</span><span class="volume-caption">VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" step="1" value="42" aria-label="Volume musik dan efek suara" aria-valuetext="42 persen"><output id="volumeValue" for="volumeSlider">42%</output></label><button class="icon-button fullscreen-button" id="fullscreenButton" type="button" aria-label="Masuk ke layar penuh" aria-pressed="false" title="Layar penuh"><span id="fullscreenIcon" aria-hidden="true">⛶</span><span id="fullscreenLabel">LAYAR PENUH</span></button><button class="icon-button" id="pauseButton" type="button" aria-label="Jeda permainan"><span id="pauseIcon">Ⅱ</span><span>JEDA</span></button><button class="icon-button exit-button" id="exitButton" type="button" aria-label="Kembali ke halaman awal">KELUAR <span>×</span></button></div>
+        </div>
+        <div class="hud-row" aria-label="Status permainan">
+          <div class="hud-card score-hud"><span class="hud-icon">★</span><span><small>SKOR</small><b id="scoreValue">0000</b></span></div>
+          <div class="hud-card coin-hud"><span class="hud-icon coin-hud-icon">●</span><span><small>KOIN</small><b id="coinValue">00</b></span></div>
+          <div class="hud-card life-hud"><span class="hud-icon heart-hud">♥</span><span><small>NYAWA</small><b id="lifeValue">♥ ♥ ♥</b></span></div>
+          <div class="hud-card progress-hud"><span class="progress-copy"><small>PROGRES LEVEL</small><b id="progressValue">1 / 3</b></span><span class="progress-track"><i id="progressBar"></i></span></div>
+        </div>
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="gameCanvas" width="960" height="432" aria-label="Dunia platformer. Gunakan panah kiri dan kanan untuk bergerak, Shift untuk berlari, dan Espaço untuk melompat." tabindex="0"></canvas>
+          <div class="canvas-prompt" id="canvasPrompt" aria-live="polite"><span>↑</span><span id="questionProgressLabel">0/10 SOAL · LOMPATI KOTAK ?</span></div>
+          <div class="pause-overlay" id="pauseOverlay" hidden><div class="pause-card"><span class="pause-star">Ⅱ</span><h2>Beristirahat dulu!</h2><p>Petualanganmu menunggu.</p><button class="primary-small" id="resumeButton" type="button">LANJUTKAN</button></div></div>
+        </div>
+        <div class="game-controls-row">
+          <div class="control-note"><span class="keycap">←</span><span class="keycap">→</span><span>BERGERAK</span><span class="keycap shift-key">SHIFT</span><span>BERLARI</span><span class="keycap space-key">SPASI</span><span>MELOMPAT</span></div>
+          <div class="touch-controls" aria-label="Kontrol sentuh">
+            <div class="direction-controls"><button class="touch-button direction-button" type="button" data-control="left" aria-label="Bergerak ke kiri">◀</button><button class="touch-button direction-button" type="button" data-control="right" aria-label="Bergerak ke kanan">▶</button></div>
+            <button class="touch-button run-touch" type="button" data-control="run" aria-label="Berlari"><span>⚡</span><small>LARI</small></button>
+            <button class="touch-button jump-touch" type="button" data-control="jump" aria-label="Melompat"><span>↑</span><small>LOMPAT</small></button>
+          </div>
+        </div>
+        <div class="game-tip guide-tip" role="status" aria-live="polite">
+          <div class="guide-avatar" aria-hidden="true"><span class="guide-spark">✦</span><b class="guide-face"><i></i><i></i></b></div>
+          <div class="guide-message-wrap"><b class="guide-name">PIKO · MASKOT PANDU</b><span id="guideMessage">Ayo lompat dan sentuh kotak misteri!</span></div>
+          <span class="tip-key">ESC untuk jeda</span>
+        </div>
+        <div class="level-celebration" id="levelCelebration" hidden>
+          <section class="celebration-card" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+            <div class="celebration-sparkles" aria-hidden="true">✦　✦　✦</div>
+            <span class="card-kicker" id="celebrationKicker">LEVEL 01 SELESAI</span>
+            <h2 id="celebrationTitle">Hebat, Petualang!</h2>
+            <p id="celebrationCopy">Semua kotak misteri sudah terjawab!</p>
+            <div class="celebration-rewards"><span>JAWABAN BENAR<b id="celebrationCorrect">0 / 11</b></span><span>BONUS SKOR<b id="celebrationBonus">+25</b></span></div>
+            <button class="start-button celebration-continue" id="continueCelebration" type="button"><span>LANJUTKAN PETUALANGAN</span><b>➜</b></button>
+            <small class="celebration-hint">Petualangan berlanjut otomatis sebentar lagi.</small>
+          </section>
+        </div>
+      </section>
+      <div class="achievement-toast" id="achievementToast" role="status" aria-live="polite" hidden>
+        <span class="achievement-toast-icon" id="achievementToastIcon">🏅</span>
+        <span class="achievement-toast-copy"><small>LENCANA TERBUKA</small><b id="achievementToastTitle">Bintang TIK</b><span id="achievementToastText"></span></span>
+      </div>
+
+      <section class="result-view" id="resultPanel" hidden aria-labelledby="resultTitle">
+        <div class="result-header"><div class="result-stamp" id="resultStamp">★ MISI SELESAI</div><h1 id="resultTitle">Hebat sekali, <span id="resultPlayer">Petualang</span>!</h1><p id="resultSubtitle">Kamu sudah menaklukkan dunia TIK.</p></div>
+        <div class="result-stats"><div class="result-stat"><small>SKOR AKHIR</small><b id="resultScore">0</b><span>poin pengetahuan</span></div><div class="result-stat"><small>KOIN TERKUMPUL</small><b id="resultCoins">0</b><span>koin petualangan</span></div><div class="result-stat"><small>SISA NYAWA</small><b id="resultLives">0</b><span>hati petualang</span></div><div class="result-stat"><small>JAWABAN BENAR</small><b id="resultCorrect">0 / 40</b><span>kotak misteri</span></div></div>
+        <div class="achievements-panel"><div class="recap-heading"><div><span class="card-kicker">KOLEKSI PRESTASI</span><h2>Lencana petualang</h2></div><span class="recap-badge" id="badgeCount">0 lencana</span></div><div class="achievement-list" id="achievementList"></div></div>
+        <div class="recap-card"><div class="recap-heading"><div><span class="card-kicker">JEJAK BELAJARMU</span><h2>Rekap jawaban</h2></div><span class="recap-badge" id="recapScoreBadge">0% benar</span></div><div class="recap-list" id="recapList"></div></div>
+        <div class="result-actions"><button class="start-button result-restart" id="playAgainButton" type="button"><span>MAIN LAGI</span><b>➜</b></button><button class="secondary-button" id="homeButton" type="button">KEMBALI KE BERANDA</button></div>
+        <p class="result-signoff">SDN 1 SUNGAI DANAU <span>✦</span> Herman, S.Pd. <span>✦</span> Kelas III Fase B</p>
+      </section>
+    </main>
+    <footer class="page-footer"><span>SDN 1 SUNGAI DANAU</span><span>·</span><span>BELAJAR TIK SAMBIL BERTUALANG</span><span class="footer-right">DIRANCANG UNTUK PETUALANG KELAS III <b>✦</b></span></footer>
+  </div>
+
+  <div class="dialog-backdrop" id="questionOverlay" hidden>
+    <section class="question-dialog" role="dialog" aria-modal="true" aria-labelledby="questionHeading">
+      <div class="question-top"><span class="question-kicker"><span>?</span> KOTAK MISTERI · <b id="questionNumber">SOAL 01 / 11</b></span><button class="dialog-x" id="questionClose" type="button" aria-label="Tutup pertanyaan">×</button></div>
+      <div class="question-topic" id="questionTopic">DUNIA TIK</div><h2 id="questionHeading">Pertanyaan</h2><p class="question-material" id="questionMaterial"></p>
+      <div class="question-media" id="questionMedia" hidden><img src="" alt="" /></div><div class="answer-options" id="answerOptions"></div>
+      <div class="question-footer"><span id="answerHint">Pilih satu jawaban terbaik.</span><button class="answer-submit" id="answerSubmit" type="button" disabled>KUNCI JAWABAN <span>➜</span></button></div>
+    </section>
+  </div>
+  <div class="feedback-backdrop" id="feedbackOverlay" hidden><div class="feedback-card" id="feedbackCard"><span class="feedback-icon" id="feedbackIcon">✓</span><h2 id="feedbackTitle">Tepat sekali!</h2><p id="feedbackText"></p></div></div>
+
+  <div class="dialog-backdrop teacher-backdrop" id="teacherOverlay" hidden>
+    <section class="teacher-dialog" role="dialog" aria-modal="true" aria-labelledby="teacherHeading">
+      <div class="teacher-heading"><div><span class="card-kicker">PENGATURAN KELAS</span><h2 id="teacherHeading">Ruang guru</h2></div><button class="dialog-x" id="teacherClose" type="button" aria-label="Tutup menu guru">×</button></div>
+      <form id="teacherLoginForm" class="teacher-login">
+        <div class="lock-illustration">⌑</div><p>Masukkan kata sandi untuk mengatur petualangan kelasmu.</p>
+        <label class="field-label" for="teacherPassword">KATA SANDI GURU</label><input id="teacherPassword" class="teacher-password" type="password" placeholder="Kata sandi" autocomplete="current-password" required />
+        <p class="login-error" id="teacherLoginError" hidden>Kata sandi belum tepat. Coba lagi, ya.</p>
+        <button class="start-button teacher-enter" type="submit"><span>MASUK KE PENGATURAN</span><b>➜</b></button>
+      </form>
+      <div class="teacher-editor" id="teacherEditor" hidden>
+        <div class="editor-intro"><span>🛠</span><p>Atur bekal petualangan untuk kelas. Perubahan tersimpan di perangkat ini.</p></div>
+        <div class="editor-grid">
+          <label class="editor-field"><span>JUMLAH LEVEL <small>(1–3)</small></span><input id="editLevelCount" type="number" min="1" max="3" /></label>
+          <label class="editor-field"><span>TINGKAT KESULITAN</span><select id="editDifficulty"><option value="mudah">Mudah</option><option value="sedang">Sedang</option><option value="sulit">Sulit</option></select></label>
+          <label class="editor-field"><span>KARAKTER</span><select id="editCharacter"><option value="roblox">Avatar Kotak (gaya Roblox)</option><option value="hero">Pahlawan Pixel</option><option value="robot">Robot Cilik</option><option value="cat">Kucing Pintar</option><option value="explorer">Penjelajah</option><option value="astronaut">Astronot Galaksi</option><option value="dino">Dino Sahabat</option><option value="unicorn">Unicorn Pelangi</option><option value="ninja">Ninja Lincah</option><option value="panda">Panda Petualang</option><option value="knight">Ksatria Api</option><option value="boxbot">Robot Kardus</option><option value="builder">Konstruktor</option><option value="captain">Kapten Rubi</option><option value="noob">Noob Ceria</option></select></label>
+          <label class="editor-field"><span>KATA SANDI BARU <small>(opsional)</small></span><input id="editPassword" type="password" minlength="4" placeholder="Kosongkan untuk tetap" autocomplete="new-password" /></label>
+        </div>
+        <label class="editor-field materials-field"><span>MATERI PEMBELAJARAN</span><textarea id="editMaterials" rows="3"></textarea></label>
+        <div class="questions-editor-head"><div><b>ISI KOTAK MISTERI</b><small>Edit soal; pisahkan pilihan jawaban dengan tanda | dan tentukan nomor kunci. Pertanyaan Level 1–3 harus berbeda.</small></div><span id="editQuestionCount">30 SOAL · 10/LEVEL (LEVEL 1–3)</span></div>
+        <div class="questions-editor" id="questionsEditor"></div>
+        <div class="editor-actions"><button type="button" class="secondary-button" id="teacherLogout">KELUAR</button><button type="button" class="answer-submit save-settings" id="saveSettings">SIMPAN PENGATURAN <span>✓</span></button></div>
+        <p class="local-note">Catatan: pengaturan dan kata sandi tersimpan di penyimpanan lokal browser ini.</p>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="/renderer.js?v=tik-20261114-character-preview-1" defer></script>
+  <script src="/curriculum.js?v=tik-20261113-class-assessment-1" defer></script>
+  <script src="/question-randomization.js?v=tik-20261115-randomization-1" defer></script>
+  <script src="/game.js?v=tik-20261115-button-audio-1" defer></script>
+</body>
+</html>
