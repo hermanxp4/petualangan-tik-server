@@ -437,3 +437,19 @@ body.fallback-fullscreen .site-shell{position:absolute;inset:0;width:100%;height
 }
 
 .question-media{display:flex;align-items:center;justify-content:center;margin:10px auto 12px;min-height:0;max-width:100%;padding:8px;background:#f4faf8;border:1px solid #dce9e5;border-radius:12px;overflow:hidden}.question-media img{display:block;max-width:100%;width:auto;height:auto;max-height:150px;object-fit:contain;border-radius:7px}.question-media[hidden]{display:none}
+
+
+/* Overlay atas transparan di dalam canvas (info level, alat, HUD) */
+.top-overlay{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;gap:8px;padding:10px 12px;pointer-events:none}
+.top-overlay .game-topline{margin-bottom:0}
+.top-overlay .hud-row{margin-bottom:0}
+.top-overlay .icon-button,.top-overlay .volume-control{pointer-events:auto}
+.top-overlay .icon-button,.top-overlay .hud-card,.top-overlay .volume-control{background:rgba(255,255,255,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(24,70,88,.12)}
+.top-overlay .icon-button:hover{border-color:rgba(255,255,255,.9)}
+.top-overlay .chapter-marker{background:rgba(255,240,210,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.6)}
+/* Pil soal digeser ke bawah overlay atas (overlay ~119px di desktop, ~141px di layar kecil, ~160px di TV) */
+.canvas-prompt{top:130px}
+body.game-fullscreen .top-overlay .game-topline{margin-bottom:0}
+body.game-fullscreen .top-overlay .hud-row{margin-bottom:0}
+@media(max-width:580px){.top-overlay{gap:6px;padding:8px 10px}.canvas-prompt{top:150px}}
+@media(min-width:1200px) and (any-pointer:coarse){.top-overlay{gap:12px;padding:12px 18px}.canvas-prompt{top:175px}}
