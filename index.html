@@ -7,7 +7,7 @@
   <meta name="description" content="Petualangan belajar TIK untuk siswa kelas III SDN 1 Sungai Danau." />
   <title>PETUALANGAN TIK — Misi Jelajah Digital</title>
   <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/styles.css?v=tik-20261129-touch-overlay-1" />
+  <link rel="stylesheet" href="/styles.css?v=tik-20261129-top-overlay-1" />
 </head>
 <body>
   <div class="site-shell">
@@ -78,17 +78,19 @@
       </section>
 
       <section class="game-view" id="gamePanel" hidden aria-label="Permainan petualangan">
-        <div class="game-topline">
-          <div class="game-chapter"><span class="chapter-marker">✦</span><div><span id="playerGreeting">PETUALANG</span><strong id="levelName">LEVEL 01 · LEMBAH PIXEL</strong><small class="track-label" id="trackLabel">MUSIK · LEMBAH CERIA</small></div></div>
-          <div class="game-tools"><button class="icon-button sound-button" id="soundToggle" type="button" aria-label="Matikan suara"><span id="soundIcon">♫</span><span id="soundLabel">SUARA ON</span></button><label class="volume-control" title="Atur volume musik dan efek suara"><span class="volume-icon" aria-hidden="true">🔊</span><span class="volume-caption">VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" step="1" value="42" aria-label="Volume musik dan efek suara" aria-valuetext="42 persen"><output id="volumeValue" for="volumeSlider">42%</output></label><button class="icon-button fullscreen-button" id="fullscreenButton" type="button" aria-label="Masuk ke layar penuh" aria-pressed="false" title="Layar penuh"><span id="fullscreenIcon" aria-hidden="true">⛶</span><span id="fullscreenLabel">LAYAR PENUH</span></button><button class="icon-button" id="pauseButton" type="button" aria-label="Jeda permainan"><span id="pauseIcon">Ⅱ</span><span>JEDA</span></button><button class="icon-button exit-button" id="exitButton" type="button" aria-label="Kembali ke halaman awal">KELUAR <span>×</span></button></div>
-        </div>
-        <div class="hud-row" aria-label="Status permainan">
-          <div class="hud-card score-hud"><span class="hud-icon">★</span><span><small>SKOR</small><b id="scoreValue">0000</b></span></div>
-          <div class="hud-card coin-hud"><span class="hud-icon coin-hud-icon">●</span><span><small>KOIN</small><b id="coinValue">00</b></span></div>
-          <div class="hud-card life-hud"><span class="hud-icon heart-hud">♥</span><span><small>NYAWA</small><b id="lifeValue">♥ ♥ ♥</b></span></div>
-          <div class="hud-card progress-hud"><span class="progress-copy"><small>PROGRES LEVEL</small><b id="progressValue">1 / 3</b></span><span class="progress-track"><i id="progressBar"></i></span></div>
-        </div>
         <div class="canvas-frame" id="canvasFrame">
+          <div class="top-overlay">
+            <div class="game-topline">
+              <div class="game-chapter"><span class="chapter-marker">✦</span><div><span id="playerGreeting">PETUALANG</span><strong id="levelName">LEVEL 01 · LEMBAH PIXEL</strong><small class="track-label" id="trackLabel">MUSIK · LEMBAH CERIA</small></div></div>
+              <div class="game-tools"><button class="icon-button sound-button" id="soundToggle" type="button" aria-label="Matikan suara"><span id="soundIcon">♫</span><span id="soundLabel">SUARA ON</span></button><label class="volume-control" title="Atur volume musik dan efek suara"><span class="volume-icon" aria-hidden="true">🔊</span><span class="volume-caption">VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" step="1" value="42" aria-label="Volume musik dan efek suara" aria-valuetext="42 persen"><output id="volumeValue" for="volumeSlider">42%</output></label><button class="icon-button fullscreen-button" id="fullscreenButton" type="button" aria-label="Masuk ke layar penuh" aria-pressed="false" title="Layar penuh"><span id="fullscreenIcon" aria-hidden="true">⛶</span><span id="fullscreenLabel">LAYAR PENUH</span></button><button class="icon-button" id="pauseButton" type="button" aria-label="Jeda permainan"><span id="pauseIcon">Ⅱ</span><span>JEDA</span></button><button class="icon-button exit-button" id="exitButton" type="button" aria-label="Kembali ke halaman awal">KELUAR <span>×</span></button></div>
+            </div>
+            <div class="hud-row" aria-label="Status permainan">
+              <div class="hud-card score-hud"><span class="hud-icon">★</span><span><small>SKOR</small><b id="scoreValue">0000</b></span></div>
+              <div class="hud-card coin-hud"><span class="hud-icon coin-hud-icon">●</span><span><small>KOIN</small><b id="coinValue">00</b></span></div>
+              <div class="hud-card life-hud"><span class="hud-icon heart-hud">♥</span><span><small>NYAWA</small><b id="lifeValue">♥ ♥ ♥</b></span></div>
+              <div class="hud-card progress-hud"><span class="progress-copy"><small>PROGRES LEVEL</small><b id="progressValue">1 / 3</b></span><span class="progress-track"><i id="progressBar"></i></span></div>
+            </div>
+          </div>
           <canvas id="gameCanvas" width="960" height="432" aria-label="Dunia platformer. Gunakan panah kiri dan kanan untuk bergerak, Shift untuk berlari, dan Espaço untuk melompat." tabindex="0"></canvas>
           <div class="canvas-prompt" id="canvasPrompt" aria-live="polite"><span>↑</span><span id="questionProgressLabel">0/10 SOAL · LOMPATI KOTAK ?</span></div>
           <div class="touch-controls" aria-label="Kontrol sentuh">
