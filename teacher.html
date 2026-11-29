@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#143a55" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Dashboard Guru — PETUALANGAN TIK</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/teacher.css?v=20261114-xlsx-1" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Kembali ke PETUALANGAN TIK"><span class="brand-mark">▦</span><span><b>PETUALANGAN <i>TIK</i></b><small>DASHBOARD PENILAIAN GURU</small></span></a>
+    <a class="back-link" href="/">← Kembali ke game</a>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">SDN 1 SUNGAI DANAU · KELAS III FASE B</p>
+      <h1>Ruang penilaian<br /><span>kelas digital.</span></h1>
+      <p>Buat sesi, bagikan kode kepada siswa, dan tinjau hasil belajar dalam satu tempat. Akurasi dihitung server dari jawaban per soal. Skor game, koin, nyawa, dan status selesai berasal dari browser siswa—gunakan sebagai informasi pendukung, bukan nilai ujian berpengamanan tinggi.</p>
+    </section>
+    <section id="loginPanel" class="panel login-panel">
+      <span class="panel-tag">AKSES GURU</span>
+      <h2>Masuk ke dashboard</h2>
+      <p>Gunakan sandi penilaian online yang disimpan secara aman pada konfigurasi proyek. Untuk melindungi nilai siswa, ganti ke sandi unik minimal 12 karakter.</p>
+      <form id="loginForm">
+        <label for="teacherPassword">SANDI GURU</label>
+        <input id="teacherPassword" type="password" autocomplete="current-password" minlength="1" required />
+        <button class="primary" type="submit">MASUK <span>→</span></button>
+      </form>
+      <p id="loginError" class="notice error" hidden></p>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dash-head">
+        <div><span class="panel-tag">KELAS III · PENILAIAN FORMATIF</span><h2>Sesi kelasmu</h2></div>
+        <button class="quiet" id="logoutButton" type="button">Keluar</button>
+      </div>
+      <div class="panel create-panel">
+        <div><span class="panel-tag">MULAI SESI BARU</span><h3>Buat penilaian</h3><p>Sesi memakai bank soal yang tersedia di perangkat ini. Kode kelas unik berlaku sampai guru menutup sesi.</p></div>
+        <form id="createForm" class="create-form">
+          <label for="sessionTitle">NAMA PENILAIAN</label>
+          <input id="sessionTitle" maxlength="120" placeholder="Contoh: Kuis TIK Bab 1" required />
+          <label for="sessionLevels">JUMLAH LEVEL</label>
+          <select id="sessionLevels"><option value="3">3 level · 33 soal</option><option value="10" selected>10 level · 40 soal</option></select>
+          <button class="primary" type="submit">BUAT SESI <span>＋</span></button>
+        </form>
+      </div>
+      <div id="message" class="notice" role="status" hidden></div>
+      <div id="classes" class="class-list"></div>
+      <p class="privacy-note">Nama siswa hanya digunakan untuk sesi penilaian ini. Rekap hanya terlihat setelah guru masuk. Hapus sesi untuk menghapus data terkait.</p>
+      <p class="integrity-note"><b>Catatan penggunaan:</b> game ini cocok untuk penilaian formatif. Karena dimainkan di browser siswa, game tidak dirancang untuk ujian berpengamanan tinggi.</p>
+    </section>
+  </main>
+  <script src="/curriculum.js" defer></script>
+  <script src="/teacher.js?v=20261114-xlsx-1" defer></script>
+</body>
+</html>
