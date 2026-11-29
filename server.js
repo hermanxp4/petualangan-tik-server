@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { getPool, ensureSchema } = require('./db');
-const { cleanQuestionBank, gradeRun, publicQuestionBank, publicSession, questionIndex, levelAtPosition } = require('./assessment-core');
+const { cleanQuestionBank, gradeRun, publicSession, questionIndex, levelAtPosition } = require('./assessment-core');
 const { createResultsWorkbook } = require('./export-workbook');
 
 const ROOT = __dirname;
@@ -18,6 +18,53 @@ const STATIC_FILES = new Map([
   ['/teacher.js', 'teacher.js'], ['/teacher.css', 'teacher.css'], ['/teacher.html', 'teacher.html'], ['/manus-routes.json', 'manus-routes.json'], ['/assets/question-06-mouse.png', 'assets/question-06-mouse.png'], ['/assets/question-07-keyboard.png', 'assets/question-07-keyboard.png'], ['/assets/question-08-cpu.png', 'assets/question-08-cpu.png'], ['/assets/question-09-printer.png', 'assets/question-09-printer.png'], ['/assets/question-10-laptop.png', 'assets/question-10-laptop.png'], ['/assets/question-26-30-mouse-diagram.png', 'assets/question-26-30-mouse-diagram.png']
 ]);
 
+// CACHE FILE STATIS — dibaca dari disk sekali (saat pertama diminta), lalu dilayani
+// dari memori. Saat 100 anak memuat game bersamaan, ini menghilangkan ~1.100 kali
+// baca disk. Railway me-restart proses di tiap deploy, jadi cache selalu segar.
+const STATIC_CACHE = new Map();
+function contentTypeFor(file) {
+  const extension = path.extname(file);
+  return extension === '.html' ? 'text/html; charset=utf-8' : extension === '.css' ? 'text/css; charset=utf-8' : extension === '.js' ? 'text/javascript; charset=utf-8' : extension === '.json' ? 'application/json; charset=utf-8' : extension === '.png' ? 'image/png' : extension === '.jpg' || extension === '.jpeg' ? 'image/jpeg' : 'image/svg+xml';
+}
+function loadStaticEntry(pathname) {
+  let entry = STATIC_CACHE.get(pathname);
+  if (entry) return entry;
+  const name = STATIC_FILES.get(pathname);
+  if (!name) return null;
+  const file = path.join(ROOT, name);
+  let data;
+  try { data = fs.readFileSync(file); } catch { return null; }
+  const extension = path.extname(file);
+  entry = { data, type: contentTypeFor(file), cacheControl: extension === '.html' ? 'no-store' : 'public, max-age=300' };
+  STATIC_CACHE.set(pathname, entry);
+  return entry;
+}
+
+// CACHE BANK SOAL PER SESI — bank tidak pernah berubah setelah sesi dibuat, jadi
+// cukup di-parse + divalidasi sekali per sesi per proses. Sebelumnya tiap jawaban
+// menjalankan SELECT sesi + JSON.parse + cleanQuestionBank atas 30 soal.
+// Yang di-cache HANYA bank soal dan levelCount; status sesi, batas peserta, dan
+// submitted_at tetap dicek ke DB seperti sebelumnya.
+const SESSION_BANK_CACHE_LIMIT = 50;
+const sessionBankCache = new Map();
+function putSessionBank(code, levelCount, rawQuestions) {
+  const bank = cleanQuestionBank(rawQuestions);
+  // publicBank dibuat dari bank yang sama (tanpa kunci jawaban, seperti
+  // publicQuestionBank) supaya tidak ada validasi kedua.
+  const entry = { levelCount: Number(levelCount), bank, publicBank: bank.map(({ correct, ...question }) => question) };
+  if (sessionBankCache.has(code)) sessionBankCache.delete(code);
+  sessionBankCache.set(code, entry);
+  while (sessionBankCache.size > SESSION_BANK_CACHE_LIMIT) sessionBankCache.delete(sessionBankCache.keys().next().value);
+  return entry;
+}
+async function getSessionBank(db, code) {
+  const cached = sessionBankCache.get(code);
+  if (cached) return cached;
+  const [rows] = await db.execute('SELECT level_count, questions FROM class_sessions WHERE code = ? LIMIT 1', [code]);
+  if (!rows.length) return null;
+  return putSessionBank(code, rows[0].level_count, safeJson(rows[0].questions, []));
+}
+function invalidateSessionBank(code) { sessionBankCache.delete(code); }
 function sendJson(res, status, value, headers = {}) {
   const data = Buffer.from(JSON.stringify(value));
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': data.length, 'Cache-Control': 'no-store, private', 'X-Content-Type-Options': 'nosniff', ...headers });
@@ -190,6 +237,7 @@ async function handleApi(req, res, url) {
       if (!action && method === 'DELETE') {
         const [result] = await db.execute('DELETE FROM class_sessions WHERE code = ?', [code]);
         if (!result.affectedRows) return sendJson(res, 404, { error: 'Sesi kelas tidak ditemukan.' });
+        invalidateSessionBank(code);
         return sendJson(res, 200, { ok: true, deleted: true });
       }
       if (action === 'close' && method === 'POST') {
@@ -246,7 +294,9 @@ async function handleApi(req, res, url) {
     } catch (error) {
       await conn.rollback(); throw error;
     } finally { conn.release(); }
-    return sendJson(res, 201, { ok: true, attemptId: id, attemptToken, code: session.code, title: session.title, levelCount: session.levelCount, questions: publicQuestionBank(session.questions) });
+    // Hangatkan cache bank supaya 30 jawaban berikutnya tidak perlu query sesi.
+    const bankEntry = putSessionBank(code, session.levelCount, session.questions);
+    return sendJson(res, 201, { ok: true, attemptId: id, attemptToken, code: session.code, title: session.title, levelCount: session.levelCount, questions: bankEntry.publicBank });
   }
 
   if (pathname === '/api/student/answer' && method === 'POST') {
@@ -263,9 +313,9 @@ async function handleApi(req, res, url) {
       if (!attempts.length) { await conn.rollback(); return sendJson(res, 404, { error: 'Upaya bermain tidak ditemukan. Periksa kode kelas.' }); }
       const attempt = attempts[0];
       if (attempt.submitted_at) { await conn.rollback(); return sendJson(res, 409, { error: 'Hasil sesi ini sudah dikirim.' }); }
-      const [sessions] = await conn.execute('SELECT level_count, questions FROM class_sessions WHERE code = ? LIMIT 1', [attempt.class_code]);
-      if (!sessions.length) { await conn.rollback(); return sendJson(res, 404, { error: 'Sesi kelas tidak ditemukan.' }); }
-      const levelCount = Number(sessions[0].level_count), bank = cleanQuestionBank(safeJson(sessions[0].questions, []));
+      const sessionBank = await getSessionBank(conn, attempt.class_code);
+      if (!sessionBank) { await conn.rollback(); return sendJson(res, 404, { error: 'Sesi kelas tidak ditemukan.' }); }
+      const levelCount = sessionBank.levelCount, bank = sessionBank.bank;
       if (!Number.isInteger(level) || level < 1 || level > levelCount) { await conn.rollback(); return sendJson(res, 400, { error: 'Level soal tidak valid.' }); }
       const index = questionIndex(level, questionNumber, bank.length);
       if (index < 0) { await conn.rollback(); return sendJson(res, 400, { error: 'Nomor soal tidak valid.' }); }
@@ -281,10 +331,19 @@ async function handleApi(req, res, url) {
         return sendJson(res, 200, { ok: true, correct: Boolean(saved[0].is_correct), correctAnswer: question.options[question.correct], material: question.material, alreadyAnswered: true });
       }
       if (position !== answeredCount || expectedLevel !== level) { await conn.rollback(); return sendJson(res, 409, { error: 'Jawab semua soal pada level aktif sebelum berpindah level.' }); }
-      const [duplicate] = await conn.execute('SELECT 1 FROM student_answers WHERE attempt_id = ? AND level = ? AND question_number = ? LIMIT 1', [attempt.id, level, questionNumber]);
-      if (duplicate.length) { await conn.rollback(); return sendJson(res, 409, { error: 'Soal ini sudah tercatat. Lanjutkan ke kotak soal berikutnya.' }); }
       const correct = selectedIndex === question.correct;
-      await conn.execute('INSERT INTO student_answers (attempt_id, position, level, question_number, selected_index, is_correct) VALUES (?, ?, ?, ?, ?, ?)', [attempt.id, position, level, questionNumber, selectedIndex, correct ? 1 : 0]);
+      try {
+        await conn.execute('INSERT INTO student_answers (attempt_id, position, level, question_number, selected_index, is_correct) VALUES (?, ?, ?, ?, ?, ?)', [attempt.id, position, level, questionNumber, selectedIndex, correct ? 1 : 0]);
+      } catch (error) {
+        // Kunci unik (attempt_id, level, question_number) menjaga soal yang sama
+        // tidak tercatat dua kali; balasan 409 ini sama seperti pemeriksaan
+        // duplikat sebelumnya, dan juga menangani pengiriman ganda yang berlomba.
+        if (error && error.code === 'ER_DUP_ENTRY') {
+          await conn.rollback();
+          return sendJson(res, 409, { error: 'Soal ini sudah tercatat. Lanjutkan ke kotak soal berikutnya.' });
+        }
+        throw error;
+      }
       await conn.commit();
       return sendJson(res, 200, { ok: true, correct, correctAnswer: question.options[question.correct], material: question.material });
     } catch (error) { await conn.rollback(); throw error; }
@@ -295,14 +354,15 @@ async function handleApi(req, res, url) {
     const body = await readRequest(req);
     const attemptToken = String(body.attemptToken || '');
     if (attemptToken.length < 32 || attemptToken.length > 200) return sendJson(res, 400, { error: 'Token sesi siswa tidak valid.' });
-    const [rows] = await db.execute(`SELECT a.id, a.class_code, a.submitted_at, c.level_count, c.questions
-      FROM student_attempts a JOIN class_sessions c ON c.code = a.class_code WHERE a.token_hash = ? LIMIT 1`, [tokenHash(attemptToken)]);
+    const [rows] = await db.execute('SELECT id, class_code, submitted_at FROM student_attempts WHERE token_hash = ? LIMIT 1', [tokenHash(attemptToken)]);
     if (!rows.length) return sendJson(res, 404, { error: 'Upaya bermain tidak ditemukan. Silakan bergabung lagi menggunakan kode kelas.' });
     const row = rows[0];
     if (row.submitted_at) return sendJson(res, 200, { ok: true, alreadySubmitted: true });
+    const sessionBank = await getSessionBank(db, row.class_code);
+    if (!sessionBank) return sendJson(res, 404, { error: 'Sesi kelas tidak ditemukan.' });
     const [savedAnswers] = await db.execute('SELECT level, question_number AS questionNumber, selected_index AS selectedIndex FROM student_answers WHERE attempt_id = ? ORDER BY position ASC', [row.id]);
     let graded;
-    try { graded = gradeRun(safeJson(row.questions, []), Number(row.level_count), savedAnswers); }
+    try { graded = gradeRun(sessionBank.bank, sessionBank.levelCount, savedAnswers); }
     catch (error) { return sendJson(res, 400, { error: error.message }); }
     const run = body.run || {};
     const score = Math.max(0, Math.min(1000000, Math.trunc(Number(run.score) || 0)));
@@ -331,17 +391,11 @@ async function handleApi(req, res, url) {
 function serveStatic(req, res, pathname) {
   if (pathname === '/guru' || pathname === '/guru/') pathname = '/teacher.html';
   if (pathname === '/') pathname = '/index.html';
-  const name = STATIC_FILES.get(pathname);
-  if (!name) return sendText(res, 404, 'Not found');
-  const file = path.join(ROOT, name);
-  fs.readFile(file, (error, data) => {
-    if (error) return sendText(res, 404, 'Not found');
-    const extension = path.extname(file);
-    const type = extension === '.html' ? 'text/html; charset=utf-8' : extension === '.css' ? 'text/css; charset=utf-8' : extension === '.js' ? 'text/javascript; charset=utf-8' : extension === '.json' ? 'application/json; charset=utf-8' : extension === '.png' ? 'image/png' : extension === '.jpg' || extension === '.jpeg' ? 'image/jpeg' : 'image/svg+xml';
-    res.writeHead(200, { 'Content-Type': type, 'Content-Length': data.length, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': extension === '.html' ? 'no-store' : 'public, max-age=300' });
-    if (req.method === 'HEAD') return res.end();
-    res.end(data);
-  });
+  const entry = loadStaticEntry(pathname);
+  if (!entry) return sendText(res, 404, 'Not found');
+  res.writeHead(200, { 'Content-Type': entry.type, 'Content-Length': entry.data.length, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': entry.cacheControl });
+  if (req.method === 'HEAD') return res.end();
+  res.end(entry.data);
 }
 
 const server = http.createServer(async (req, res) => {
@@ -368,4 +422,4 @@ async function listen() {
   server.listen(PORT, '0.0.0.0', () => console.log(`PETUALANGAN TIK ready on port ${PORT}`));
 }
 if (require.main === module) listen();
-module.exports = { normalizeClassCode, mapLeaderboardRows };
+module.exports = { normalizeClassCode, mapLeaderboardRows, getSessionBank, putSessionBank, invalidateSessionBank, loadStaticEntry, handleApi, SESSION_BANK_CACHE_LIMIT };
