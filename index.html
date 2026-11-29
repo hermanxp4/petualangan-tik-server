@@ -7,9 +7,16 @@
   <meta name="description" content="Petualangan belajar TIK untuk siswa kelas III SDN 1 Sungai Danau." />
   <title>PETUALANGAN TIK — Misi Jelajah Digital</title>
   <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/styles.css?v=tik-20261129-top-overlay-1" />
+  <link rel="stylesheet" href="/styles.css?v=tik-20261129-splash-settings-1" />
 </head>
 <body>
+  <div class="splash-screen" id="splashScreen">
+    <span class="brand-mark splash-mark" aria-hidden="true"><i></i><b></b><em></em></span>
+    <h1 class="splash-title">PETUALANGAN <span>TIK</span></h1>
+    <p class="splash-subtitle">MISI JELAJAH DIGITAL</p>
+    <p class="splash-school">SDN 1 SUNGAI DANAU · KELAS III FASE B</p>
+    <p class="splash-hint">Ketuk untuk melanjutkan</p>
+  </div>
   <div class="site-shell">
     <header class="topbar">
       <a class="brand" href="#awal" aria-label="PETUALANGAN TIK — halaman awal">
@@ -82,7 +89,7 @@
           <div class="top-overlay">
             <div class="game-topline">
               <div class="game-chapter"><span class="chapter-marker">✦</span><div><span id="playerGreeting">PETUALANG</span><strong id="levelName">LEVEL 01 · LEMBAH PIXEL</strong><small class="track-label" id="trackLabel">MUSIK · LEMBAH CERIA</small></div></div>
-              <div class="game-tools"><button class="icon-button sound-button" id="soundToggle" type="button" aria-label="Matikan suara"><span id="soundIcon">♫</span><span id="soundLabel">SUARA ON</span></button><label class="volume-control" title="Atur volume musik dan efek suara"><span class="volume-icon" aria-hidden="true">🔊</span><span class="volume-caption">VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" step="1" value="42" aria-label="Volume musik dan efek suara" aria-valuetext="42 persen"><output id="volumeValue" for="volumeSlider">42%</output></label><button class="icon-button fullscreen-button" id="fullscreenButton" type="button" aria-label="Masuk ke layar penuh" aria-pressed="false" title="Layar penuh"><span id="fullscreenIcon" aria-hidden="true">⛶</span><span id="fullscreenLabel">LAYAR PENUH</span></button><button class="icon-button" id="pauseButton" type="button" aria-label="Jeda permainan"><span id="pauseIcon">Ⅱ</span><span>JEDA</span></button><button class="icon-button exit-button" id="exitButton" type="button" aria-label="Kembali ke halaman awal">KELUAR <span>×</span></button></div>
+              <div class="game-tools"><button class="icon-button" id="settingsButton" type="button" aria-label="Pengaturan"><span aria-hidden="true">⚙</span><span>PENGATURAN</span></button><button class="icon-button" id="helpButton" type="button" aria-label="Bantuan"><span aria-hidden="true">?</span><span>BANTUAN</span></button><button class="icon-button sound-button" id="soundToggle" type="button" aria-label="Matikan suara"><span id="soundIcon">♫</span><span id="soundLabel">SUARA ON</span></button><label class="volume-control" title="Atur volume musik dan efek suara"><span class="volume-icon" aria-hidden="true">🔊</span><span class="volume-caption">VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" step="1" value="42" aria-label="Volume musik dan efek suara" aria-valuetext="42 persen"><output id="volumeValue" for="volumeSlider">42%</output></label><button class="icon-button fullscreen-button" id="fullscreenButton" type="button" aria-label="Masuk ke layar penuh" aria-pressed="false" title="Layar penuh"><span id="fullscreenIcon" aria-hidden="true">⛶</span><span id="fullscreenLabel">LAYAR PENUH</span></button><button class="icon-button" id="pauseButton" type="button" aria-label="Jeda permainan"><span id="pauseIcon">Ⅱ</span><span>JEDA</span></button><button class="icon-button exit-button" id="exitButton" type="button" aria-label="Kembali ke halaman awal">KELUAR <span>×</span></button></div>
             </div>
             <div class="hud-row" aria-label="Status permainan">
               <div class="hud-card score-hud"><span class="hud-icon">★</span><span><small>SKOR</small><b id="scoreValue">0000</b></span></div>
@@ -174,10 +181,32 @@
       </div>
     </section>
   </div>
+  <div class="dialog-backdrop" id="settingsOverlay" hidden>
+    <section class="menu-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+      <div class="menu-heading"><div><span class="card-kicker">PENGATURAN</span><h2 id="settingsHeading">Pengaturan</h2></div><button class="dialog-x" id="settingsClose" type="button" aria-label="Tutup pengaturan">×</button></div>
+      <div class="settings-menu">
+        <button type="button" class="settings-menu-item" id="settingsTeacherButton"><span aria-hidden="true">⚙</span> Menu guru</button>
+        <a class="settings-menu-item" href="/guru"><span aria-hidden="true">▤</span> Penilaian online</a>
+      </div>
+    </section>
+  </div>
+  <div class="dialog-backdrop" id="helpOverlay" hidden>
+    <section class="menu-dialog" role="dialog" aria-modal="true" aria-labelledby="helpHeading">
+      <div class="menu-heading"><div><span class="card-kicker">BANTUAN</span><h2 id="helpHeading">Bantuan</h2></div><button class="dialog-x" id="helpClose" type="button" aria-label="Tutup bantuan">×</button></div>
+      <div class="help-sections">
+        <h3>CARA BERMAIN</h3>
+        <p>Keyboard: <span class="keycap">←</span> <span class="keycap">→</span> bergerak · <span class="keycap shift-key">SHIFT</span> berlari · <span class="keycap space-key">SPASI</span> melompat · <span class="keycap">ESC</span> jeda.<br />Sentuh: ◀ ▶ bergerak · ⚡ LARI · ↑ LOMPAT.</p>
+        <h3>PANDUAN PIKO</h3>
+        <p>Dekati kotak soal untuk membuka pertanyaan. Jawab dengan benar untuk mengumpulkan skor dan koin!</p>
+        <h3>TENTANG</h3>
+        <p>PETUALANGAN TIK — Misi Jelajah Digital · SDN 1 Sungai Danau · Kelas III Fase B · Guru: Herman, S.Pd. · 3 level, 30 soal.</p>
+      </div>
+    </section>
+  </div>
   <div class="toast" id="toast" aria-live="polite"></div>
   <script src="/renderer.js?v=tik-20261114-character-preview-1" defer></script>
   <script src="/curriculum.js?v=tik-20261113-class-assessment-1" defer></script>
   <script src="/question-randomization.js?v=tik-20261115-randomization-1" defer></script>
-  <script src="/game.js?v=tik-20261115-button-audio-1" defer></script>
+  <script src="/game.js?v=tik-20261129-splash-settings-1" defer></script>
 </body>
 </html>

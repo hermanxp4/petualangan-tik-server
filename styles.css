@@ -453,3 +453,32 @@ body.game-fullscreen .top-overlay .game-topline{margin-bottom:0}
 body.game-fullscreen .top-overlay .hud-row{margin-bottom:0}
 @media(max-width:580px){.top-overlay{gap:6px;padding:8px 10px}.canvas-prompt{top:150px}}
 @media(min-width:1200px) and (any-pointer:coarse){.top-overlay{gap:12px;padding:12px 18px}.canvas-prompt{top:175px}}
+
+/* Splash screen, pengaturan, bantuan, sembunyikan topbar saat bermain (2026-11-29) */
+.splash-screen{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:linear-gradient(155deg,#7049ed 0%,#30d7bd 100%);color:#fff;transition:opacity .5s ease}
+.splash-screen.splash-hidden{opacity:0;pointer-events:none}
+.splash-mark{width:64px;height:64px;border-radius:18px}
+.splash-title{font:700 clamp(34px,8vw,58px)/1 'Space Grotesk',sans-serif;letter-spacing:.02em;margin:8px 0 0;color:#fff}
+.splash-title span{color:#ffd354}
+.splash-subtitle{font:500 clamp(11px,3vw,15px) 'DM Mono',monospace;letter-spacing:.35em;margin:0;color:rgba(255,255,255,.9)}
+.splash-school{font:500 10px 'DM Mono',monospace;letter-spacing:.14em;margin:6px 0 0;color:rgba(255,255,255,.75)}
+.splash-hint{font:500 9px 'DM Mono',monospace;letter-spacing:.1em;margin:14px 0 0;color:rgba(255,255,255,.6)}
+.menu-dialog{width:min(440px,100%);border-radius:19px;background:#fff;padding:25px;box-shadow:0 26px 80px rgba(10,38,52,.3);animation:dialogPop .22s ease-out}
+.menu-heading{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #eaf0ed;padding-bottom:14px}
+.menu-heading h2{font:700 26px 'Space Grotesk';color:var(--navy);margin:4px 0 0}
+.settings-menu{display:grid;gap:10px;margin-top:18px}
+.settings-menu-item{display:flex;align-items:center;gap:10px;width:100%;padding:14px 15px;border:1px solid #e2ebe8;border-radius:10px;background:#fff;color:#38576a;font-size:13px;font-weight:800;text-decoration:none;text-align:left;transition:.14s}
+.settings-menu-item:hover{border-color:#90dcd0;background:#f8fdfb}
+.settings-menu-item span{font-size:17px;color:var(--teal)}
+.help-sections{margin-top:16px;display:grid;gap:14px}
+.help-sections h3{font:500 9px 'DM Mono',monospace;letter-spacing:.12em;color:#159e91;margin:0}
+.help-sections p{margin:0;color:#547481;font-size:12px;line-height:1.65}
+.help-sections .keycap{font-size:9px}
+/* Saat bermain: topbar dan footer halaman disembunyikan (lobi tetap menampilkan keduanya) */
+body.in-game .topbar,body.in-game .page-footer{display:none}
+/* Ikon layar penuh disembunyikan; elemennya tetap ada karena game.js mengaksesnya */
+#fullscreenButton{display:none}
+/* Bar bawah (petunjuk keyboard + panduan Piko) disembunyikan; elemen tetap ada untuk game.js */
+.game-controls-row{display:none}
+.game-tip{display:none}
+@media(max-width:580px){#settingsButton,#helpButton{width:30px;justify-content:center;padding:0}#settingsButton>span:last-child,#helpButton>span:last-child{display:none}.menu-dialog{padding:18px 16px;border-radius:15px}.menu-heading h2{font-size:23px}}
