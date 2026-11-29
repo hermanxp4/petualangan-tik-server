@@ -8,11 +8,11 @@
         ['MENCETAK', 'Printer mencetak tulisan atau gambar ke kertas.', 'Bagian dari komputer yang digunakan untuk mencetak adalah ...', ['Mouse', 'CPU', 'Layar', 'Printer'], 3],
         ['MEMPROSES PERINTAH', 'CPU memproses perintah komputer.', 'Bagian dari komputer yang digunakan untuk memproses perintah komputer adalah ...', ['Mouse', 'CPU', 'Layar', 'Printer'], 1],
         ['PERANGKAT LUNAK', 'Software adalah aplikasi atau perangkat lunak.', 'Aplikasi yang ada dalam komputer atau laptop disebut juga dengan ...', ['Software', 'Hardware', 'Brainware', 'CPU'], 0],
-        ['MOUSE', 'Mouse adalah alat untuk menggerakkan penunjuk dan memilih sesuatu.', 'Perhatikan gambar mouse. Nama perangkat yang ditunjukkan adalah ...', ['Mouse', 'Keyboard', 'CPU', 'Printer'], 0, '/assets/question-06-mouse.png'],
-        ['KEYBOARD', 'Keyboard digunakan untuk mengetik.', 'Perhatikan gambar keyboard. Nama perangkat yang ditunjukkan adalah ...', ['Mouse', 'Keyboard', 'CPU', 'Printer'], 1, '/assets/question-07-keyboard.png'],
-        ['CPU', 'CPU memproses perintah komputer.', 'Perhatikan gambar CPU. Nama perangkat yang ditunjukkan adalah ...', ['Mouse', 'Keyboard', 'CPU', 'Printer'], 2, '/assets/question-08-cpu.png'],
-        ['PRINTER', 'Printer digunakan untuk mencetak.', 'Perhatikan gambar printer. Nama perangkat yang ditunjukkan adalah ...', ['Mouse', 'Keyboard', 'CPU', 'Printer'], 3, '/assets/question-09-printer.png'],
-        ['LAPTOP', 'Laptop adalah komputer praktis yang mudah dibawa.', 'Perhatikan gambar laptop. Nama perangkat yang ditunjukkan adalah ...', ['IPad', 'Tablet', 'Phablet', 'Laptop'], 3, '/assets/question-10-laptop.png']
+        ['PERANGKAT KOMPUTER', 'Alat ini digunakan untuk menggerakkan penunjuk dan memilih sesuatu.', 'Perhatikan gambar. Nama perangkat yang ditunjukkan adalah ...', ['Mouse', 'Keyboard', 'CPU', 'Printer'], 0, '/assets/question-06-mouse.png'],
+        ['PERANGKAT KOMPUTER', 'Alat ini digunakan untuk mengetik.', 'Perhatikan gambar. Perangkat yang terlihat pada gambar adalah ...', ['Mouse', 'Keyboard', 'CPU', 'Printer'], 1, '/assets/question-07-keyboard.png'],
+        ['PERANGKAT KOMPUTER', 'Perangkat ini memproses perintah komputer.', 'Perhatikan gambar. Alat yang ditunjukkan pada gambar bernama ...', ['Mouse', 'Keyboard', 'CPU', 'Printer'], 2, '/assets/question-08-cpu.png'],
+        ['PERANGKAT KOMPUTER', 'Alat ini digunakan untuk mencetak.', 'Perhatikan gambar. Nama alat pada gambar tersebut adalah ...', ['Mouse', 'Keyboard', 'CPU', 'Printer'], 3, '/assets/question-09-printer.png'],
+        ['PERANGKAT KOMPUTER', 'Komputer praktis ini mudah dibawa.', 'Perhatikan gambar. Perangkat pada gambar ini disebut ...', ['IPad', 'Tablet', 'Phablet', 'Laptop'], 3, '/assets/question-10-laptop.png']
       ]
     },
     {
@@ -55,7 +55,7 @@
     materials: ['Perangkat komputer', 'Teknologi dan informasi', 'Komunikasi', 'Software, hardware, dan brainware', 'Mouse dan bagian-bagiannya'],
     questionsPerLevel: 10,
     questionLevels: 3,
-    questionSchemaVersion: 3,
+    questionSchemaVersion: 4,
     questions
   };
 })();
