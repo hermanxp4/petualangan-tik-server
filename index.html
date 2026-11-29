@@ -91,15 +91,17 @@
         <div class="canvas-frame" id="canvasFrame">
           <canvas id="gameCanvas" width="960" height="432" aria-label="Dunia platformer. Gunakan panah kiri dan kanan untuk bergerak, Shift untuk berlari, dan Espaço untuk melompat." tabindex="0"></canvas>
           <div class="canvas-prompt" id="canvasPrompt" aria-live="polite"><span>↑</span><span id="questionProgressLabel">0/10 SOAL · LOMPATI KOTAK ?</span></div>
+          <div class="touch-controls" aria-label="Kontrol sentuh">
+            <div class="direction-controls"><button class="touch-button direction-button" type="button" data-control="left" aria-label="Bergerak ke kiri">◀</button><button class="touch-button direction-button" type="button" data-control="right" aria-label="Bergerak ke kanan">▶</button></div>
+            <div class="action-controls">
+              <button class="touch-button run-touch" type="button" data-control="run" aria-label="Berlari"><span>⚡</span><small>LARI</small></button>
+              <button class="touch-button jump-touch" type="button" data-control="jump" aria-label="Melompat"><span>↑</span><small>LOMPAT</small></button>
+            </div>
+          </div>
           <div class="pause-overlay" id="pauseOverlay" hidden><div class="pause-card"><span class="pause-star">Ⅱ</span><h2>Beristirahat dulu!</h2><p>Petualanganmu menunggu.</p><button class="primary-small" id="resumeButton" type="button">LANJUTKAN</button></div></div>
         </div>
         <div class="game-controls-row">
           <div class="control-note"><span class="keycap">←</span><span class="keycap">→</span><span>BERGERAK</span><span class="keycap shift-key">SHIFT</span><span>BERLARI</span><span class="keycap space-key">SPASI</span><span>MELOMPAT</span></div>
-          <div class="touch-controls" aria-label="Kontrol sentuh">
-            <div class="direction-controls"><button class="touch-button direction-button" type="button" data-control="left" aria-label="Bergerak ke kiri">◀</button><button class="touch-button direction-button" type="button" data-control="right" aria-label="Bergerak ke kanan">▶</button></div>
-            <button class="touch-button run-touch" type="button" data-control="run" aria-label="Berlari"><span>⚡</span><small>LARI</small></button>
-            <button class="touch-button jump-touch" type="button" data-control="jump" aria-label="Melompat"><span>↑</span><small>LOMPAT</small></button>
-          </div>
         </div>
         <div class="game-tip guide-tip" role="status" aria-live="polite">
           <div class="guide-avatar" aria-hidden="true"><span class="guide-spark">✦</span><b class="guide-face"><i></i><i></i></b></div>
