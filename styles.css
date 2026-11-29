@@ -482,3 +482,42 @@ body.in-game .topbar,body.in-game .page-footer{display:none}
 .game-controls-row{display:none}
 .game-tip{display:none}
 @media(max-width:580px){#settingsButton,#helpButton{width:30px;justify-content:center;padding:0}#settingsButton>span:last-child,#helpButton>span:last-child{display:none}.menu-dialog{padding:18px 16px;border-radius:15px}.menu-heading h2{font-size:23px}}
+
+/* Bar atas ringkas: satu baris (level + HUD mini + ikon pengaturan), semua kontrol di dialog (2026-11-29) */
+.top-overlay{display:flex;padding:8px 10px}
+.top-overlay .game-topline{display:flex;align-items:center;gap:8px;flex:1;min-width:0;margin-bottom:0}
+.top-overlay .game-chapter{flex-shrink:0;gap:7px}
+.top-overlay .chapter-marker{height:28px;width:28px;border-radius:8px;font-size:15px}
+.top-overlay .game-chapter>div span{font-size:8px}
+.top-overlay .game-chapter strong{font-size:11px}
+.top-overlay .track-label{display:none}
+.top-overlay .hud-row{display:flex;flex:1;min-width:0;gap:6px;margin-bottom:0}
+.top-overlay .hud-card{flex:1 1 0;min-width:0;height:38px;padding:0 9px;gap:7px;border-radius:8px}
+.top-overlay .progress-hud{flex:1.6 1 0;gap:8px}
+.top-overlay .hud-icon{font-size:13px}
+.top-overlay .hud-card small{font-size:7px}
+.top-overlay .hud-card b{font-size:13px}
+.top-overlay .life-hud b{font-size:11px}
+.top-overlay .progress-track{height:6px}
+.top-overlay .game-tools{flex-shrink:0;margin-left:auto}
+#settingsButton{width:34px;height:34px;justify-content:center;padding:0}
+#settingsButton>span:first-child{font-size:15px}
+body.game-fullscreen .top-overlay .game-topline{flex:1 1 auto;margin-bottom:0}
+body.game-fullscreen .top-overlay .hud-row{flex:1 1 auto;margin-bottom:0}
+/* Pil soal digeser ke atas mengikuti overlay baru yang jauh lebih tipis (~54px desktop) */
+.canvas-prompt{top:66px}
+@media(max-width:580px){.top-overlay .game-topline{flex-wrap:wrap;gap:6px}.top-overlay .hud-row{flex:1 1 100%}.canvas-prompt{top:100px}}
+@media(min-width:1200px) and (any-pointer:coarse){.top-overlay{padding:12px 18px}.canvas-prompt{top:76px}}
+/* Dialog pengaturan: bagian SUARA / PERMAINAN / GURU */
+.settings-section{display:grid;gap:8px}
+.settings-section h3{font:500 9px 'DM Mono',monospace;letter-spacing:.12em;color:#159e91;margin:0}
+.settings-row{display:flex;gap:8px;align-items:stretch}
+.settings-row .icon-button{flex:1;justify-content:center;height:42px;font-size:10px;padding:0 12px}
+.settings-row .volume-control{flex:2;height:42px;padding:0 12px;gap:8px}
+.settings-row .volume-control input{flex:1;width:auto;min-width:0}
+.settings-row .volume-control output{font-size:11px}
+.settings-menu #soundLabel{display:inline}
+.settings-menu #pauseButton>span:last-child{display:inline}
+.settings-menu #helpButton>span:last-child{display:inline}
+.settings-menu .volume-caption{display:inline}
+.settings-menu .exit-button{font-size:10px}

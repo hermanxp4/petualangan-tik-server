@@ -7,7 +7,7 @@
   <meta name="description" content="Petualangan belajar TIK untuk siswa kelas III SDN 1 Sungai Danau." />
   <title>PETUALANGAN TIK — Misi Jelajah Digital</title>
   <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/styles.css?v=tik-20261129-splash-settings-1" />
+  <link rel="stylesheet" href="/styles.css?v=tik-20261129-compact-top-1" />
 </head>
 <body>
   <div class="splash-screen" id="splashScreen">
@@ -89,13 +89,13 @@
           <div class="top-overlay">
             <div class="game-topline">
               <div class="game-chapter"><span class="chapter-marker">✦</span><div><span id="playerGreeting">PETUALANG</span><strong id="levelName">LEVEL 01 · LEMBAH PIXEL</strong><small class="track-label" id="trackLabel">MUSIK · LEMBAH CERIA</small></div></div>
-              <div class="game-tools"><button class="icon-button" id="settingsButton" type="button" aria-label="Pengaturan"><span aria-hidden="true">⚙</span><span>PENGATURAN</span></button><button class="icon-button" id="helpButton" type="button" aria-label="Bantuan"><span aria-hidden="true">?</span><span>BANTUAN</span></button><button class="icon-button sound-button" id="soundToggle" type="button" aria-label="Matikan suara"><span id="soundIcon">♫</span><span id="soundLabel">SUARA ON</span></button><label class="volume-control" title="Atur volume musik dan efek suara"><span class="volume-icon" aria-hidden="true">🔊</span><span class="volume-caption">VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" step="1" value="42" aria-label="Volume musik dan efek suara" aria-valuetext="42 persen"><output id="volumeValue" for="volumeSlider">42%</output></label><button class="icon-button fullscreen-button" id="fullscreenButton" type="button" aria-label="Masuk ke layar penuh" aria-pressed="false" title="Layar penuh"><span id="fullscreenIcon" aria-hidden="true">⛶</span><span id="fullscreenLabel">LAYAR PENUH</span></button><button class="icon-button" id="pauseButton" type="button" aria-label="Jeda permainan"><span id="pauseIcon">Ⅱ</span><span>JEDA</span></button><button class="icon-button exit-button" id="exitButton" type="button" aria-label="Kembali ke halaman awal">KELUAR <span>×</span></button></div>
-            </div>
-            <div class="hud-row" aria-label="Status permainan">
-              <div class="hud-card score-hud"><span class="hud-icon">★</span><span><small>SKOR</small><b id="scoreValue">0000</b></span></div>
-              <div class="hud-card coin-hud"><span class="hud-icon coin-hud-icon">●</span><span><small>KOIN</small><b id="coinValue">00</b></span></div>
-              <div class="hud-card life-hud"><span class="hud-icon heart-hud">♥</span><span><small>NYAWA</small><b id="lifeValue">♥ ♥ ♥</b></span></div>
-              <div class="hud-card progress-hud"><span class="progress-copy"><small>PROGRES LEVEL</small><b id="progressValue">1 / 3</b></span><span class="progress-track"><i id="progressBar"></i></span></div>
+              <div class="hud-row" aria-label="Status permainan">
+                <div class="hud-card score-hud"><span class="hud-icon">★</span><span><small>SKOR</small><b id="scoreValue">0000</b></span></div>
+                <div class="hud-card coin-hud"><span class="hud-icon coin-hud-icon">●</span><span><small>KOIN</small><b id="coinValue">00</b></span></div>
+                <div class="hud-card life-hud"><span class="hud-icon heart-hud">♥</span><span><small>NYAWA</small><b id="lifeValue">♥ ♥ ♥</b></span></div>
+                <div class="hud-card progress-hud"><span class="progress-copy"><small>PROGRES LEVEL</small><b id="progressValue">1 / 3</b></span><span class="progress-track"><i id="progressBar"></i></span></div>
+              </div>
+              <div class="game-tools"><button class="icon-button fullscreen-button" id="fullscreenButton" type="button" aria-label="Masuk ke layar penuh" aria-pressed="false" title="Layar penuh"><span id="fullscreenIcon" aria-hidden="true">⛶</span><span id="fullscreenLabel">LAYAR PENUH</span></button><button class="icon-button" id="settingsButton" type="button" aria-label="Pengaturan"><span aria-hidden="true">⚙</span></button></div>
             </div>
           </div>
           <canvas id="gameCanvas" width="960" height="432" aria-label="Dunia platformer. Gunakan panah kiri dan kanan untuk bergerak, Shift untuk berlari, dan Espaço untuk melompat." tabindex="0"></canvas>
@@ -185,8 +185,19 @@
     <section class="menu-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
       <div class="menu-heading"><div><span class="card-kicker">PENGATURAN</span><h2 id="settingsHeading">Pengaturan</h2></div><button class="dialog-x" id="settingsClose" type="button" aria-label="Tutup pengaturan">×</button></div>
       <div class="settings-menu">
-        <button type="button" class="settings-menu-item" id="settingsTeacherButton"><span aria-hidden="true">⚙</span> Menu guru</button>
-        <a class="settings-menu-item" href="/guru"><span aria-hidden="true">▤</span> Penilaian online</a>
+        <div class="settings-section">
+          <h3>SUARA</h3>
+          <div class="settings-row"><button class="icon-button sound-button" id="soundToggle" type="button" aria-label="Matikan suara"><span id="soundIcon">♫</span><span id="soundLabel">SUARA ON</span></button><label class="volume-control" title="Atur volume musik dan efek suara"><span class="volume-icon" aria-hidden="true">🔊</span><span class="volume-caption">VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" step="1" value="42" aria-label="Volume musik dan efek suara" aria-valuetext="42 persen"><output id="volumeValue" for="volumeSlider">42%</output></label></div>
+        </div>
+        <div class="settings-section">
+          <h3>PERMAINAN</h3>
+          <div class="settings-row"><button class="icon-button" id="pauseButton" type="button" aria-label="Jeda permainan"><span id="pauseIcon">Ⅱ</span><span>JEDA</span></button><button class="icon-button" id="helpButton" type="button" aria-label="Bantuan"><span aria-hidden="true">?</span><span>BANTUAN</span></button><button class="icon-button exit-button" id="exitButton" type="button" aria-label="Kembali ke halaman awal">KELUAR <span>×</span></button></div>
+        </div>
+        <div class="settings-section">
+          <h3>GURU</h3>
+          <button type="button" class="settings-menu-item" id="settingsTeacherButton"><span aria-hidden="true">⚙</span> Menu guru</button>
+          <a class="settings-menu-item" href="/guru"><span aria-hidden="true">▤</span> Penilaian online</a>
+        </div>
       </div>
     </section>
   </div>
@@ -207,6 +218,6 @@
   <script src="/renderer.js?v=tik-20261114-character-preview-1" defer></script>
   <script src="/curriculum.js?v=tik-20261113-class-assessment-1" defer></script>
   <script src="/question-randomization.js?v=tik-20261115-randomization-1" defer></script>
-  <script src="/game.js?v=tik-20261129-splash-settings-1" defer></script>
+  <script src="/game.js?v=tik-20261129-compact-top-1" defer></script>
 </body>
 </html>
