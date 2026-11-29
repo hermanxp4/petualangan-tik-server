@@ -7,7 +7,7 @@
   <meta name="description" content="Petualangan belajar TIK untuk siswa kelas III SDN 1 Sungai Danau." />
   <title>PETUALANGAN TIK — Misi Jelajah Digital</title>
   <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/styles.css?v=tik-20261129-compact-top-1" />
+  <link rel="stylesheet" href="/styles.css?v=tik-20261129-fitur-motivasi-1" />
 </head>
 <body>
   <div class="splash-screen" id="splashScreen">
@@ -81,6 +81,13 @@
           <div class="launch-foot"><span class="pulse-dot"></span><span><b id="launchLevelCount">3 LEVEL</b> · <span id="launchQuestionCount">30 SOAL · 10/LEVEL (1–3)</span> · HP &amp; TV SENTUH</span></div>
           <div class="keys-hint"><span class="keycap">←</span><span class="keycap">→</span> jalan <span class="keycap shift-key">SHIFT</span> lari <span class="keycap space-key">SPASI</span> lompat</div>
           <div class="last-run" id="lastRunCard" hidden></div>
+          <div class="lobby-menu" id="lobbyMenu">
+            <button class="lobby-menu-button" id="missionsButton" type="button"><span aria-hidden="true">🎁</span> MISI HARIAN</button>
+            <button class="lobby-menu-button" id="collectionButton" type="button"><span aria-hidden="true">🃏</span> KOLEKSI</button>
+            <button class="lobby-menu-button" id="shopButton" type="button"><span aria-hidden="true">🛍️</span> TOKO</button>
+            <button class="lobby-menu-button" id="leaderboardButton" type="button"><span aria-hidden="true">🏆</span> PAPAN PERINGKAT</button>
+            <span class="wallet-chip" id="walletBalance">🪙 0</span>
+          </div>
         </aside>
       </section>
 
@@ -100,6 +107,8 @@
           </div>
           <canvas id="gameCanvas" width="960" height="432" aria-label="Dunia platformer. Gunakan panah kiri dan kanan untuk bergerak, Shift untuk berlari, dan Espaço untuk melompat." tabindex="0"></canvas>
           <div class="canvas-prompt" id="canvasPrompt" aria-live="polite"><span>↑</span><span id="questionProgressLabel">0/10 SOAL · LOMPATI KOTAK ?</span></div>
+          <div class="combo-pill" id="comboPill" hidden>🔥 KOMBO ×<span id="comboCount">2</span></div>
+          <canvas id="confettiCanvas" aria-hidden="true"></canvas>
           <div class="touch-controls" aria-label="Kontrol sentuh">
             <div class="direction-controls"><button class="touch-button direction-button" type="button" data-control="left" aria-label="Bergerak ke kiri">◀</button><button class="touch-button direction-button" type="button" data-control="right" aria-label="Bergerak ke kanan">▶</button></div>
             <div class="action-controls">
@@ -139,12 +148,39 @@
         <div class="result-stats"><div class="result-stat"><small>SKOR AKHIR</small><b id="resultScore">0</b><span>poin pengetahuan</span></div><div class="result-stat"><small>KOIN TERKUMPUL</small><b id="resultCoins">0</b><span>koin petualangan</span></div><div class="result-stat"><small>SISA NYAWA</small><b id="resultLives">0</b><span>hati petualang</span></div><div class="result-stat"><small>JAWABAN BENAR</small><b id="resultCorrect">0 / 40</b><span>kotak misteri</span></div></div>
         <div class="achievements-panel"><div class="recap-heading"><div><span class="card-kicker">KOLEKSI PRESTASI</span><h2>Lencana petualang</h2></div><span class="recap-badge" id="badgeCount">0 lencana</span></div><div class="achievement-list" id="achievementList"></div></div>
         <div class="recap-card"><div class="recap-heading"><div><span class="card-kicker">JEJAK BELAJARMU</span><h2>Rekap jawaban</h2></div><span class="recap-badge" id="recapScoreBadge">0% benar</span></div><div class="recap-list" id="recapList"></div></div>
-        <div class="result-actions"><button class="start-button result-restart" id="playAgainButton" type="button"><span>MAIN LAGI</span><b>➜</b></button><button class="secondary-button" id="homeButton" type="button">KEMBALI KE BERANDA</button></div>
+        <div class="result-actions"><button class="start-button result-restart" id="playAgainButton" type="button"><span>MAIN LAGI</span><b>➜</b></button><button class="secondary-button certificate-button" id="certificateButton" type="button" hidden>🎓 SERTIFIKAT</button><button class="secondary-button" id="resultLeaderboardButton" type="button" hidden>🏆 PAPAN PERINGKAT</button><button class="secondary-button" id="homeButton" type="button">KEMBALI KE BERANDA</button></div>
         <p class="result-signoff">SDN 1 SUNGAI DANAU <span>✦</span> Herman, S.Pd. <span>✦</span> Kelas III Fase B</p>
       </section>
     </main>
     <footer class="page-footer"><span>SDN 1 SUNGAI DANAU</span><span>·</span><span>BELAJAR TIK SAMBIL BERTUALANG</span><span class="footer-right">DIRANCANG UNTUK PETUALANG KELAS III <b>✦</b></span></footer>
   </div>
+
+  <section class="certificate-view" id="certificateView" hidden aria-labelledby="certificateTitle">
+    <div class="certificate-paper">
+      <div class="certificate-inner">
+        <div class="certificate-stars" aria-hidden="true">★ ★ ★</div>
+        <p class="certificate-kicker">SDN 1 SUNGAI DANAU · KELAS III FASE B</p>
+        <h2 id="certificateTitle">SERTIFIKAT PETUALANG TIK</h2>
+        <p class="certificate-award">Diberikan dengan bangga kepada</p>
+        <p class="certificate-name" id="certificateName">Petualang</p>
+        <p class="certificate-text">telah menyelesaikan <b>3 level · 30 soal</b> Petualangan TIK dengan semangat belajar yang luar biasa!</p>
+        <div class="certificate-stats">
+          <div><small>SKOR AKHIR</small><b id="certificateScore">0</b></div>
+          <div><small>JAWABAN BENAR</small><b id="certificateCorrect">0 / 30 jawaban benar</b></div>
+          <div><small>TANGGAL</small><b id="certificateDate">—</b></div>
+        </div>
+        <div class="certificate-sign">
+          <div><span class="certificate-sign-name">Herman, S.Pd.</span><small>Guru TIK</small></div>
+          <div class="certificate-seal" aria-hidden="true">★</div>
+          <div><span class="certificate-sign-name">SDN 1 Sungai Danau</span><small>Petualangan TIK</small></div>
+        </div>
+      </div>
+      <div class="certificate-actions">
+        <button class="start-button certificate-print" id="printCertificateButton" type="button"><span>🖨 CETAK / SIMPAN PDF</span></button>
+        <button class="secondary-button" id="certificateCloseButton" type="button">TUTUP</button>
+      </div>
+    </div>
+  </section>
 
   <div class="dialog-backdrop" id="questionOverlay" hidden>
     <section class="question-dialog" role="dialog" aria-modal="true" aria-labelledby="questionHeading">
@@ -214,10 +250,42 @@
       </div>
     </section>
   </div>
+  <div class="dialog-backdrop" id="missionsOverlay" hidden>
+    <section class="menu-dialog" role="dialog" aria-modal="true" aria-labelledby="missionsHeading">
+      <div class="menu-heading"><div><span class="card-kicker">HADIAH HARIAN</span><h2 id="missionsHeading">Misi Harian</h2></div><button class="dialog-x" id="missionsClose" type="button" aria-label="Tutup misi harian">×</button></div>
+      <p class="missions-date" id="missionsDate"></p>
+      <div class="missions-list" id="missionsList"></div>
+      <p class="missions-note">Selesaikan misi untuk mendapat koin. Misi baru datang setiap hari!</p>
+    </section>
+  </div>
+  <div class="dialog-backdrop" id="collectionOverlay" hidden>
+    <section class="menu-dialog" role="dialog" aria-modal="true" aria-labelledby="collectionHeading">
+      <div class="menu-heading"><div><span class="card-kicker">ALBUM KARTU</span><h2 id="collectionHeading">Koleksi Kartu</h2></div><button class="dialog-x" id="collectionClose" type="button" aria-label="Tutup koleksi kartu">×</button></div>
+      <p class="collection-count" id="collectionCount">0 / 8 kartu</p>
+      <div class="collection-grid" id="collectionGrid"></div>
+      <p class="missions-note">Jawab soal dengan benar untuk membuka kartu baru. Kumpulkan semuanya, ya!</p>
+    </section>
+  </div>
+  <div class="dialog-backdrop" id="shopOverlay" hidden>
+    <section class="menu-dialog" role="dialog" aria-modal="true" aria-labelledby="shopHeading">
+      <div class="menu-heading"><div><span class="card-kicker">BELANJA DENGAN KOIN</span><h2 id="shopHeading">Toko</h2></div><button class="dialog-x" id="shopClose" type="button" aria-label="Tutup toko">×</button></div>
+      <p class="shop-balance" id="shopBalance">🪙 Saldo: 0 koin</p>
+      <div class="shop-list" id="shopList"></div>
+      <p class="missions-note">Beli aksesoris seru dengan koinmu, lalu pasang ke karaktermu. Koin didapat dari bermain dan menyelesaikan misi!</p>
+    </section>
+  </div>
+  <div class="dialog-backdrop" id="leaderboardOverlay" hidden>
+    <section class="menu-dialog" role="dialog" aria-modal="true" aria-labelledby="leaderboardHeading">
+      <div class="menu-heading"><div><span class="card-kicker">10 TERBAIK DI KELAS</span><h2 id="leaderboardHeading">Papan Peringkat</h2></div><button class="dialog-x" id="leaderboardClose" type="button" aria-label="Tutup papan peringkat">×</button></div>
+      <p class="leaderboard-subtitle" id="leaderboardSubtitle"></p>
+      <p class="leaderboard-status" id="leaderboardStatus" role="status">Memuat peringkat…</p>
+      <ol class="leaderboard-list" id="leaderboardList"></ol>
+    </section>
+  </div>
   <div class="toast" id="toast" aria-live="polite"></div>
-  <script src="/renderer.js?v=tik-20261129-karakter-doraemon-1" defer></script>
+  <script src="/renderer.js?v=tik-20261129-fitur-motivasi-1" defer></script>
   <script src="/curriculum.js?v=tik-20261129-soal-gambar-1" defer></script>
   <script src="/question-randomization.js?v=tik-20261115-randomization-1" defer></script>
-  <script src="/game.js?v=tik-20261129-karakter-doraemon-1" defer></script>
+  <script src="/game.js?v=tik-20261129-fitur-motivasi-1" defer></script>
 </body>
 </html>

@@ -98,6 +98,21 @@ function normalizeName(raw) {
   if (name.length < 1 || name.length > 24) throw Object.assign(new Error('Nama harus terdiri dari 1–24 karakter.'), { status: 400 });
   return name;
 }
+// FITUR 6 — PAPAN PERINGKAT KELAS: validasi kode + pemetaan baris peringkat (fungsi murni, bisa dites tanpa MySQL).
+function normalizeClassCode(raw) {
+  const code = String(raw || '').trim().toUpperCase();
+  return /^[A-Z0-9]{6}$/.test(code) ? code : null;
+}
+function mapLeaderboardRows(rows) {
+  return rows.map((row, index) => ({
+    rank: index + 1,
+    name: row.student_name,
+    score: Number(row.score) || 0,
+    correct: Number(row.correct_answers) || 0,
+    coins: Number(row.coins) || 0,
+    submittedAt: row.submitted_at,
+  }));
+}
 async function readRequest(req) {
   try { return await readBody(req); }
   catch (error) { throw error.status ? error : Object.assign(new Error('Permintaan tidak dapat dibaca.'), { status: 400 }); }
@@ -299,6 +314,17 @@ async function handleApi(req, res, url) {
     if (!result.affectedRows) return sendJson(res, 200, { ok: true, alreadySubmitted: true });
     return sendJson(res, 200, { ok: true, correct: graded.correct, total: graded.total, percent: graded.total ? Math.round(graded.correct / graded.total * 100) : 0 });
   }
+
+  // FITUR 6 — PAPAN PERINGKAT KELAS: terbuka untuk siswa (tanpa login guru).
+  // Hanya attempt yang sudah selesai (submitted_at tidak null) yang masuk peringkat.
+  if (pathname === '/api/leaderboard' && method === 'GET') {
+    const code = normalizeClassCode(url.searchParams.get('code'));
+    if (!code) return sendJson(res, 400, { error: 'Kode kelas harus terdiri dari 6 huruf atau angka.' });
+    const [sessions] = await db.execute('SELECT code, title, status FROM class_sessions WHERE code = ? LIMIT 1', [code]);
+    if (!sessions.length) return sendJson(res, 404, { error: 'Kode kelas tidak ditemukan. Periksa kembali dengan gurumu.' });
+    const [rows] = await db.execute('SELECT student_name, score, correct_answers, coins, submitted_at FROM student_attempts WHERE class_code = ? AND submitted_at IS NOT NULL ORDER BY score DESC, correct_answers DESC, submitted_at ASC LIMIT 10', [code]);
+    return sendJson(res, 200, { ok: true, code: sessions[0].code, title: sessions[0].title, status: sessions[0].status, leaderboard: mapLeaderboardRows(rows) });
+  }
   return sendJson(res, 404, { error: 'API tidak ditemukan.' });
 }
 
@@ -341,4 +367,5 @@ async function listen() {
   }
   server.listen(PORT, '0.0.0.0', () => console.log(`PETUALANGAN TIK ready on port ${PORT}`));
 }
-listen();
+if (require.main === module) listen();
+module.exports = { normalizeClassCode, mapLeaderboardRows };
