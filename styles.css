@@ -134,7 +134,7 @@ body.fallback-fullscreen .site-shell{position:absolute;inset:0;width:100%;height
 
 
 /* Player character selection */
-.character-field{border:0;padding:0;margin:19px 0 21px;min-width:0}.character-field legend{padding:0}.character-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.character-choice{display:flex;min-width:0;min-height:78px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 3px;border:1px solid #e5eeeb;border-radius:11px;background:linear-gradient(180deg,#fff,#f7fbfa);color:#426075;transition:transform .18s,border-color .18s,box-shadow .18s}.character-choice:hover{transform:translateY(-2px);border-color:#8edbd0}.character-choice[aria-pressed="true"]{border-color:#14af9e;background:#e8faf5;box-shadow:inset 0 0 0 1px #14af9e,0 5px 13px rgba(11,183,165,.13);transform:translateY(-2px)}.character-choice:focus-visible{outline:3px solid rgba(11,183,165,.35);outline-offset:2px}.character-choice-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#fff1c8;color:#bf8420;font-size:19px;line-height:1}.character-choice[data-character="roblox"] .character-choice-icon{background:#def7f0;color:#128f80}.character-choice[data-character="robot"] .character-choice-icon{background:#e6efff;color:#567eb6}.character-choice[data-character="cat"] .character-choice-icon{background:#fff0e7;color:#c67b49}.character-choice[data-character="explorer"] .character-choice-icon{background:#f0ebff;color:#806eb3}.character-choice b{font-size:9px;color:#2c5267;line-height:1.1}.character-choice small{font-size:7px;color:#90a0a4;line-height:1.1}
+.character-field{border:0;padding:0;margin:19px 0 21px;min-width:0}.character-field legend{padding:0}.character-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-height:258px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.character-choice{display:flex;min-width:0;min-height:78px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 3px;border:1px solid #e5eeeb;border-radius:11px;background:linear-gradient(180deg,#fff,#f7fbfa);color:#426075;transition:transform .18s,border-color .18s,box-shadow .18s}.character-choice:hover{transform:translateY(-2px);border-color:#8edbd0}.character-choice[aria-pressed="true"]{border-color:#14af9e;background:#e8faf5;box-shadow:inset 0 0 0 1px #14af9e,0 5px 13px rgba(11,183,165,.13);transform:translateY(-2px)}.character-choice:focus-visible{outline:3px solid rgba(11,183,165,.35);outline-offset:2px}.character-choice-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#fff1c8;color:#bf8420;font-size:19px;line-height:1}.character-choice[data-character="roblox"] .character-choice-icon{background:#def7f0;color:#128f80}.character-choice[data-character="robot"] .character-choice-icon{background:#e6efff;color:#567eb6}.character-choice[data-character="cat"] .character-choice-icon{background:#fff0e7;color:#c67b49}.character-choice[data-character="explorer"] .character-choice-icon{background:#f0ebff;color:#806eb3}.character-choice b{font-size:9px;color:#2c5267;line-height:1.1}.character-choice small{font-size:7px;color:#90a0a4;line-height:1.1}
 @media(max-width:580px){.character-field{margin:15px 0 16px}.character-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.character-choice{min-height:70px}.character-choice-icon{width:27px;height:27px;font-size:17px}}
 @media(min-width:1200px) and (any-pointer:coarse){.character-field{margin:25px 0}.character-options{gap:10px}.character-choice{min-height:96px;border-radius:15px}.character-choice-icon{width:40px;height:40px;font-size:24px}.character-choice b{font-size:13px}.character-choice small{font-size:9px}}
 
@@ -153,8 +153,8 @@ body.fallback-fullscreen .site-shell{position:absolute;inset:0;width:100%;height
 .character-choice[data-character="astronaut"] .character-choice-icon{background:#e5f4ff;color:#4d88bd}.character-choice[data-character="dino"] .character-choice-icon{background:#e5f8e8;color:#388a58}.character-choice[data-character="unicorn"] .character-choice-icon{background:#fff0fb;color:#a063bb}.character-choice[data-character="ninja"] .character-choice-icon{background:#e9eafa;color:#4c568f}.character-choice[data-character="panda"] .character-choice-icon{background:#edf4f2;color:#3c6570}
 
 /* Online classroom assessment entry */
-.teacher-dashboard-link{text-decoration:none;white-space:nowrap}.online-class-label{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:6px}.online-class-label span{font-size:7px;letter-spacing:.035em;color:#91a1a6}.online-class-input{margin-bottom:0}.online-status{margin:8px 0 0;color:#b04b38;font-size:10px;line-height:1.45}.online-status.success{color:#167d70}.start-button:disabled{opacity:.7;cursor:wait;transform:none}.start-button:disabled:hover{transform:none;box-shadow:0 5px 0 #078b7e}
-@media(max-width:580px){.teacher-dashboard-link{font-size:0;padding:9px 10px}.teacher-dashboard-link span{font-size:15px;margin:0}.online-class-label{align-items:flex-start;flex-direction:column;gap:3px}.online-class-label span{font-size:6px}}
+.teacher-dashboard-link{text-decoration:none;white-space:nowrap}.online-class-label{margin-top:14px;display:block}.online-class-label span{display:block;margin-top:3px;font-size:7px;letter-spacing:.035em;color:#91a1a6}.online-class-input{margin-bottom:0}.online-status{margin:8px 0 0;color:#b04b38;font-size:10px;line-height:1.45}.online-status.success{color:#167d70}.start-button:disabled{opacity:.7;cursor:wait;transform:none}.start-button:disabled:hover{transform:none;box-shadow:0 5px 0 #078b7e}
+@media(max-width:580px){.teacher-dashboard-link{font-size:0;padding:9px 10px}.teacher-dashboard-link span{font-size:15px;margin:0}.online-class-label span{font-size:6px}}
 @media(min-width:1200px) and (any-pointer:coarse){.online-class-label{font-size:12px}.online-class-label span{font-size:9px}.online-class-input{height:62px}}
 
 /* Live character portrait beside the selectable avatar roster */
@@ -476,6 +476,15 @@ body.game-fullscreen .top-overlay .hud-row{margin-bottom:0}
 .help-sections .keycap{font-size:9px}
 /* Saat bermain: topbar dan footer halaman disembunyikan (lobi tetap menampilkan keduanya) */
 body.in-game .topbar,body.in-game .page-footer{display:none}
+/* Lobi saja sesudah splash: hanya lobi yang tampil, topbar dan footer disembunyikan (2026-11-30) */
+body.in-lobby .topbar,body.in-lobby .page-footer{display:none}
+body.in-lobby .welcome-layout{min-height:100vh;min-height:100dvh}
+/* Tombol ⚙ di kartu lobi: membuka dialog pengaturan yang sama seperti di dalam game */
+.launch-card-tools{display:flex;align-items:flex-start;gap:8px;position:relative;z-index:1}
+.lobby-settings-button{width:34px;height:34px;display:grid;place-items:center;border:1px solid #e6defe;border-radius:10px;background:#fff;color:#7352ed;font-size:16px;box-shadow:0 3px 0 rgba(107,77,201,.08);transition:.14s}
+.lobby-settings-button:hover{border-color:#8f78f3;transform:translateY(-1px)}
+/* Dialog pengaturan dibuka dari lobi: JEDA/KELUAR disembunyikan karena game tidak aktif */
+#settingsOverlay.from-lobby #pauseButton,#settingsOverlay.from-lobby #exitButton{display:none}
 /* Ikon layar penuh disembunyikan; elemennya tetap ada karena game.js mengaksesnya */
 #fullscreenButton{display:none}
 /* Bar bawah (petunjuk keyboard + panduan Piko) disembunyikan; elemen tetap ada untuk game.js */
@@ -530,11 +539,11 @@ body.game-fullscreen .top-overlay .hud-row{flex:1 1 auto;margin-bottom:0}
 .settings-menu .volume-caption{display:inline}
 .settings-menu .exit-button{font-size:10px}
 /* Menu lobi + dompet koin (FITUR 2 — MISI & HADIAH HARIAN) */
-.lobby-menu{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lobby-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .lobby-menu-button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid #ffe1a1;border-radius:10px;background:#fff8e6;color:#9a6b0f;font:800 11px 'DM Mono',monospace;letter-spacing:.06em;transition:.14s}
 .lobby-menu-button:hover{border-color:#f2c14e;background:#ffefc9;transform:translateY(-1px)}
 .lobby-menu-button span{font-size:16px}
-.wallet-chip{display:flex;align-items:center;gap:4px;min-height:42px;padding:0 12px;border:1px solid #ffe1a1;border-radius:10px;background:#fff8e6;color:#9a6b0f;font:800 12px 'DM Mono',monospace;white-space:nowrap}
+.wallet-chip{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:0 12px;border:1px solid #ffe1a1;border-radius:10px;background:#fff8e6;color:#9a6b0f;font:800 12px 'DM Mono',monospace;white-space:nowrap}
 /* Dialog misi harian */
 .missions-date{margin:14px 0 0;color:#81949b;font-size:11px}
 .missions-list{display:grid;gap:8px;margin-top:12px}
